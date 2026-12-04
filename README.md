@@ -1,34 +1,36 @@
-# Linux, Security Tools & Reconnaissance Lab
+# Module 03 – Web Application Security
 
-Beginner cybersecurity project for learning Linux fundamentals, reconnaissance concepts, network analysis, and introductory web-security tools in a controlled, authorized environment.
+A beginner-friendly, local-only learning repository for the Web Application Security module.
 
-> **Safety:** Use these techniques only on your own devices, local lab systems, or targets for which you have explicit permission. Do not publish sensitive IP addresses, credentials, packet captures, or personal information.
+## Contents
+- `learning-notes.md` – module notes and OWASP Top 10 overview
+- `app/app.py` – small Flask demo using secure patterns
+- `app/templates/index.html` – simple page
+- `tests/test_app.py` – basic checks for the demo
+- `reports/vulnerability-report-template.md` – report template
+- `requirements.txt` – dependencies
 
-## Objectives
-- Learn Linux files, directories, permissions, users, groups, processes, and security basics.
-- Understand passive vs. active reconnaissance.
-- Practice DNS/domain information gathering and basic network enumeration.
-- Explore Nmap, Wireshark, Burp Suite, and OWASP ZAP.
-- Build a controlled lab and document observations.
+## Setup (Windows PowerShell)
+```powershell
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+python app/app.py
+```
+Open `http://127.0.0.1:5000`.
 
-## Repository map
-- `linux/` — Linux command notes and practice
-- `reconnaissance/` — Passive and active reconnaissance notes
-- `tools/` — Tool-specific learning notes
-- `reports/` — Lab report template
-- `screenshots/` — Add screenshots from your own practice (remove sensitive details first)
+## Run tests
+```powershell
+pytest -q
+```
 
-## Suggested lab
-- Windows host with a Linux virtual machine (Kali or Ubuntu)
-- VirtualBox (or another trusted hypervisor)
-- Local/intentional practice target such as OWASP Juice Shop
+## What the demo demonstrates
+- Parameterized SQLite query
+- HTML template autoescaping
+- Session cookie security flags (Secure is configurable for HTTPS deployments)
+- Basic server-side authentication/authorization example
+- Security response headers
+- CSRF token pattern is discussed in the notes; for a production app use a maintained framework extension such as Flask-WTF and validate tokens on every state-changing form.
 
-## Getting started
-1. Read `linux/linux-commands.md` and practice in your Linux VM.
-2. Review `reconnaissance/passive-recon.md` and `active-recon.md`.
-3. Follow the tool notes in `tools/`.
-4. Record **your actual observations** in `reports/reconnaissance-report.md`.
-5. Add your screenshots to `screenshots/` and write captions in its README.
-
-## Learning disclaimer
-This repository is a study lab. Only list tests, findings, and screenshots that you personally completed and verified.
+## Important
+This is a teaching sample, not a production-ready authentication system. The demo login uses a clearly marked sample account and a salted password hash generated at startup. Do not deploy it publicly or reuse the sample credentials. Test only on localhost or systems where you have explicit permission.
